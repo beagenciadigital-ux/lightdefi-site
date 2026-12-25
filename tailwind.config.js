@@ -9,6 +9,7 @@ module.exports = {
     path.join(__dirname, "index.html"),
     path.join(__dirname, "blog/index.html"),
     path.join(__dirname, "team/index.html"),
+    path.join(__dirname, "assets/animations.js"),
   ],
   theme: {
     extend: {
