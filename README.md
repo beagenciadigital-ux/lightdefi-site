@@ -32,3 +32,8 @@ após aprovação do dono.
   blog/team. Compartilha a URL e o título da página visitada (Web Share API;
   sem suporte, copia o link com feedback "Link copied!"). OG/Twitter Card e
   canonical por página conferidos.
+- Imprensa (25/12/2026): MSN fora; logo Forbes (mobile e desktop) linka
+  para a matéria da Forbes ESG de 08/2021 "Criptomoeda é lançada no
+  Brasil para estimular geração de energia solar"
+  (forbes.com.br/forbes-esg/2021/08/criptomoeda-e-lancada-no-brasil-para-estimular-geracao-de-energia-solar/).
+  Slot MSN removido para não duplicar o logo Forbes que já existia.
