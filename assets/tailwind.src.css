@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tokens shadcn/ui na identidade LightDeFi (escuro + âmbar) */
+@layer base {
+  :root {
+    --background: 207 78% 8%;
+    --foreground: 0 0% 100%;
+    --card: 207 70% 11%;
+    --card-foreground: 0 0% 100%;
+    --primary: 44 100% 49%;
+    --primary-foreground: 207 78% 8%;
+    --secondary: 207 60% 16%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 207 50% 14%;
+    --muted-foreground: 210 25% 82%;
+    --accent: 207 60% 18%;
+    --accent-foreground: 44 100% 60%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 207 45% 26%;
+    --input: 207 45% 32%;
+    --ring: 44 100% 49%;
+    --radius: 0.5rem;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .elementor-invisible {
+      visibility: visible !important;
+    }
+  }
+}
+
+/* Componentes no padrão shadcn/ui (button, card, input, progress, alert, sheet) */
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 py-2 text-sm font-semibold transition-colors disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-primary text-primary-foreground shadow hover:bg-primary/90;
+  }
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80;
+  }
+  .btn-outline {
+    @apply border border-primary bg-transparent text-primary shadow-sm hover:bg-primary hover:text-primary-foreground;
+  }
+  .btn-ghost {
+    @apply text-foreground hover:bg-accent hover:text-accent-foreground;
+  }
+  .btn-lg {
+    @apply min-h-12 rounded-md px-6 text-base;
+  }
+  .btn-icon {
+    @apply min-h-11 min-w-11 px-0;
+  }
+  .card {
+    @apply rounded-lg border border-border bg-card text-card-foreground shadow;
+  }
+  .card-header {
+    @apply flex flex-col space-y-1.5 p-6;
+  }
+  .card-title {
+    @apply text-xl font-semibold leading-none tracking-tight;
+  }
+  .card-body {
+    @apply p-6 pt-0;
+  }
+  .input {
+    @apply flex min-h-12 w-full rounded-md border border-input bg-background px-3 py-2 text-base text-foreground shadow-sm transition-colors placeholder:text-muted-foreground;
+  }
+  .progress {
+    @apply h-8 w-full overflow-hidden rounded-full border border-primary/60 bg-secondary;
+  }
+  .progress-bar {
+    @apply flex h-full items-center justify-end rounded-full bg-primary pr-3 font-bold text-primary-foreground;
+  }
+  .alert {
+    @apply mt-3 rounded-md border border-yellow-500/60 bg-yellow-950 px-4 py-3 font-semibold text-yellow-100;
+  }
+  .sheet-link {
+    @apply flex min-h-12 items-center rounded-md px-3 py-3 text-lg font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground;
+  }
+}

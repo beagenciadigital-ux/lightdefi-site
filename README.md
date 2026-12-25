@@ -13,3 +13,17 @@ Ajustes pedidos pelo dono:
 `mirror.py` reproduz o espelhamento. Deploy: qualquer hospedagem estática
 (Cloudflare Pages) apontando a raiz deste repo; domínio lightdefi.org
 após aprovação do dono.
+
+## UX/UI (25/12/2026)
+
+- Framework: **Tailwind CSS 3.4 + componentes no padrão shadcn/ui**
+  (tokens em `assets/tailwind.src.css`, config em `tailwind.config.js`).
+  Build: `npx tailwindcss@3.4.17 -c tailwind.config.js -i assets/tailwind.src.css -o assets/tailwind.css --minify`
+- Menu mobile: drawer (shadcn Sheet) escuro, itens inteiros, toque 52px,
+  fecha no X, no fundo, no Esc e ao tocar num link.
+- Componentes: Button, Card (estatísticas e posts do blog), Progress
+  (Redistribution 50/30/20), Input, Alert (formulários), Sheet (menu).
+- Fotos da equipe: as 6 (Germano, Jonatas, Ricardo, Leonel, Daniel,
+  Anderson) locais em `wp-content/uploads/2021/12/*.jpg.webp`.
+- Dados ao vivo: GeckoTerminal + GoPlus, com fallback (supply via RPC BSC,
+  demais "—") sem deixar placeholder na tela.
