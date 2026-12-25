@@ -245,7 +245,7 @@ f.parentNode.insertBefore(j, f);
 				<div class="elementor-widget-container">
 								<nav aria-label="Menu" class="elementor-nav-menu--main elementor-nav-menu__container elementor-nav-menu--layout-horizontal e--pointer-none">
 				<ul id="menu-1-9a27fbc" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-8"><a href="../index.html" class="elementor-item">Home</a></li>
-<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-9"><a href="https://dex.lightdefi.org" class="elementor-item elementor-item-anchor">Buy Light DeFi</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-9"><a href="https://dex.lightdefi.org" class="elementor-item">Buy Light DeFi</a></li>
 <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12"><a href="#tokenomics" class="elementor-item elementor-item-anchor">Tokenomics</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-15"><a href="../blog/index.html" class="elementor-item">Blog</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-7108 current_page_item menu-item-8454"><a href="../team/index.html" aria-current="page" class="elementor-item elementor-item-active">Team</a></li>
@@ -256,7 +256,7 @@ f.parentNode.insertBefore(j, f);
 			<i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--open eicon-menu-bar"></i><i aria-hidden="true" role="presentation" class="elementor-menu-toggle__icon--close eicon-close"></i>		</div>
 					<nav class="elementor-nav-menu--dropdown elementor-nav-menu__container" aria-hidden="true">
 				<ul id="menu-2-9a27fbc" class="elementor-nav-menu"><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home menu-item-8"><a href="../index.html" class="elementor-item" tabindex="-1">Home</a></li>
-<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-9"><a href="https://dex.lightdefi.org" class="elementor-item elementor-item-anchor" tabindex="-1">Buy Light DeFi</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-9"><a href="https://dex.lightdefi.org" class="elementor-item" tabindex="-1">Buy Light DeFi</a></li>
 <li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12"><a href="#tokenomics" class="elementor-item elementor-item-anchor" tabindex="-1">Tokenomics</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-15"><a href="../blog/index.html" class="elementor-item" tabindex="-1">Blog</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-7108 current_page_item menu-item-8454"><a href="../team/index.html" aria-current="page" class="elementor-item elementor-item-active" tabindex="-1">Team</a></li>
@@ -817,8 +817,8 @@ document.addEventListener("DOMContentLoaded",function(){
   btn.setAttribute("data-bs-toggle","collapse");btn.setAttribute("data-bs-target","#"+drop.id);
   btn.setAttribute("aria-controls",drop.id);btn.setAttribute("aria-expanded","false");btn.setAttribute("role","button");
   var c=new bootstrap.Collapse(drop,{toggle:false});
-  btn.addEventListener("click",function(e){e.preventDefault();c.toggle();
-   btn.setAttribute("aria-expanded",drop.classList.contains("show")?"false":"true");});
+  drop.addEventListener("shown.bs.collapse",function(){btn.setAttribute("aria-expanded","true");btn.classList.add("elementor-active");});
+  drop.addEventListener("hidden.bs.collapse",function(){btn.setAttribute("aria-expanded","false");btn.classList.remove("elementor-active");});
   drop.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){c.hide();});});
  });
  document.querySelectorAll("form.elementor-form").forEach(function(f){
