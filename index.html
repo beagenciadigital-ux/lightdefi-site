@@ -13,6 +13,12 @@
 <meta property="og:description" content="Light DeFi (LIGHT) is a deflationary BEP-20 token funding solar power plants. Buy LIGHT on LightDex, read the white paper and the CertiK audit.">
 <meta property="og:url" content="https://lightdefi.org/">
 <meta property="og:image" content="https://lightdefi.org/wp-content/uploads/2021/12/cropped-Light_DeFi_As_04_RGB.png">
+<meta property="og:site_name" content="Light DeFi">
+<meta property="og:image:alt" content="Light DeFi logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Light DeFi — Join this crypto revolution">
+<meta name="twitter:description" content="Light DeFi (LIGHT) is a deflationary BEP-20 token funding solar power plants. Buy LIGHT on LightDex, read the white paper and the CertiK audit.">
+<meta name="twitter:image" content="https://lightdefi.org/wp-content/uploads/2021/12/cropped-Light_DeFi_As_04_RGB.png">
 <meta name='robots' content='max-image-preview:large' />
 	<style>img:is([sizes="auto" i], [sizes^="auto," i]) { contain-intrinsic-size: 3000px 1500px }</style>
 	
@@ -1649,23 +1655,70 @@ document.addEventListener("DOMContentLoaded",function(){
  add(".elementor-accordion-title","!flex","!min-h-11","w-full","items-center","py-2");
  add(".elementor-swiper-button","btn","btn-icon","rounded-full","!bg-black/60","!text-white");
  add(".copy-the-code-shortcode","!inline-flex","!min-h-11","items-center","break-all","py-2","!text-primary");
- /* Botoes flutuantes: barra fixa inferior sem cobrir conteudo nem bloquear cliques */
+ /* Compartilhar a pagina visitada (shadcn Button): URL e titulo atuais */
+ var shareBtn=document.createElement("button");
+ shareBtn.type="button";shareBtn.id="ld-share";
+ shareBtn.className="btn-share pointer-events-auto";
+ shareBtn.setAttribute("aria-label","Share this page");
+ shareBtn.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg><span>Share</span>';
+ var shareLive=document.createElement("span");
+ shareLive.className="sr-only";shareLive.setAttribute("aria-live","polite");
+ var shareTimer=null;
+ var shareFeedback=function(msg){
+  shareBtn.querySelector("span").textContent=msg;
+  shareLive.textContent=msg;
+  clearTimeout(shareTimer);
+  shareTimer=setTimeout(function(){
+   shareBtn.querySelector("span").textContent="Share";shareLive.textContent="";
+  },2500);
+ };
+ var copyPageLink=function(url){
+  var done=function(){shareFeedback("Link copied!");};
+  var fallback=function(){
+   var ta=document.createElement("textarea");
+   ta.value=url;ta.setAttribute("readonly","");
+   ta.style.position="fixed";ta.style.opacity="0";
+   document.body.appendChild(ta);ta.select();
+   try{document.execCommand("copy");done();}
+   catch(e){shareFeedback("Copy failed");}
+   ta.remove();
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(url).then(done,fallback);
+  }else{fallback();}
+ };
+ shareBtn.addEventListener("click",function(){
+  var url=window.location.href.split("#")[0];
+  var desc=document.querySelector('meta[name="description"]');
+  var data={title:document.title,text:desc?desc.getAttribute("content"):"",url:url};
+  if(navigator.share){
+   navigator.share(data).catch(function(err){
+    if(err&&err.name!=="AbortError")copyPageLink(url);
+   });
+  }else{copyPageLink(url);}
+ });
+ /* Botoes flutuantes: barra fixa inferior sem cobrir conteudo nem bloquear cliques.
+    Share fica na coluna da direita, acima do Buy (home) ou sozinho (blog/team). */
  var tg=document.querySelector(".elementor-element-df21d63"),
      dc=document.querySelector(".elementor-element-f83dff2"),
      buy=document.querySelector(".elementor-element-3a884ac");
- if(tg&&dc&&buy){
-  var bar=document.createElement("div");
-  bar.className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex items-end justify-between gap-3 p-3 sm:p-4";
-  var left=document.createElement("div");left.className="flex flex-col gap-2";
-  [tg,dc].forEach(function(el){el.classList.add("pointer-events-auto","!m-0","w-auto");left.appendChild(el);});
-  buy.classList.add("pointer-events-auto","!m-0","w-auto");
-  bar.appendChild(left);bar.appendChild(buy);document.body.appendChild(bar);
-  document.body.classList.add("pb-28");
-  var tgBtn=tg.querySelector(".elementor-button"),dcBtn=dc.querySelector(".elementor-button"),buyBtn=buy.querySelector(".elementor-button");
-  if(tgBtn)tgBtn.classList.add("btn-lg","!bg-sky-700","!text-white","shadow-lg","hover:!bg-sky-800");
-  if(dcBtn)dcBtn.classList.add("btn-lg","!bg-indigo-600","!text-white","shadow-lg","hover:!bg-indigo-700");
-  if(buyBtn)buyBtn.classList.add("btn-primary","btn-lg","shadow-lg");
- }
+ var bar=document.createElement("div");
+ bar.className="pointer-events-none fixed inset-x-0 bottom-0 z-50 flex items-end justify-between gap-3 p-3 sm:p-4";
+ var left=document.createElement("div");left.className="flex flex-col gap-2";
+ [tg,dc].forEach(function(el){
+  if(el){el.classList.add("pointer-events-auto","!m-0","w-auto");left.appendChild(el);}
+ });
+ var right=document.createElement("div");right.className="flex flex-col items-end gap-2";
+ right.appendChild(shareBtn);right.appendChild(shareLive);
+ if(buy){buy.classList.add("pointer-events-auto","!m-0","w-auto");right.appendChild(buy);}
+ bar.appendChild(left);bar.appendChild(right);document.body.appendChild(bar);
+ document.body.classList.add("pb-28");
+ var tgBtn=tg?tg.querySelector(".elementor-button"):null,
+     dcBtn=dc?dc.querySelector(".elementor-button"):null,
+     buyBtn=buy?buy.querySelector(".elementor-button"):null;
+ if(tgBtn)tgBtn.classList.add("btn-lg","!bg-sky-700","!text-white","shadow-lg","hover:!bg-sky-800");
+ if(dcBtn)dcBtn.classList.add("btn-lg","!bg-indigo-600","!text-white","shadow-lg","hover:!bg-indigo-700");
+ if(buyBtn)buyBtn.classList.add("btn-primary","btn-lg","shadow-lg");
  /* Formularios estaticos: aviso com componente Alert */
  document.querySelectorAll("form.elementor-form").forEach(function(f){
   f.addEventListener("submit",function(e){e.preventDefault();

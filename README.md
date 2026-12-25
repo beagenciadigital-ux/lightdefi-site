@@ -27,3 +27,8 @@ após aprovação do dono.
   Anderson) locais em `wp-content/uploads/2021/12/*.jpg.webp`.
 - Dados ao vivo: GeckoTerminal + GoPlus, com fallback (supply via RPC BSC,
   demais "—") sem deixar placeholder na tela.
+- Compartilhar (25/12/2026): botão Share nas 3 páginas (home, blog, team),
+  na barra flutuante inferior — acima do Buy na home, sozinho à direita em
+  blog/team. Compartilha a URL e o título da página visitada (Web Share API;
+  sem suporte, copia o link com feedback "Link copied!"). OG/Twitter Card e
+  canonical por página conferidos.
