@@ -1214,7 +1214,7 @@ src="https://www.facebook.com/tr?id=652028485942083&ev=PageView&noscript=1"
 						<div class="elementor-element elementor-element-3a884ac elementor-align-left elementor-widget__width-auto elementor-fixed elementor-mobile-align-left elementor-widget elementor-widget-button" data-id="3a884ac" data-element_type="widget" data-settings="{&quot;_position&quot;:&quot;fixed&quot;}" data-widget_type="button.default">
 				<div class="elementor-widget-container">
 									<div class="elementor-button-wrapper">
-					<a class="elementor-button elementor-button-link elementor-size-xs elementor-animation-pop" href="https://dex.lightdefi.org" >
+					<a data-ld-buy-bubble class="elementor-button elementor-button-link elementor-size-xs elementor-animation-pop" href="https://dex.lightdefi.org">
 						<span class="elementor-button-content-wrapper">
 									<span class="elementor-button-text">Buy LIGHT</span>
 					</span>
@@ -1712,5 +1712,13 @@ document.addEventListener("DOMContentLoaded",function(){
 });
 </script>
 
+<script id="ld-buy-guard">/* Buy LIGHT: link direto p/ DEX, mesma aba, sem interceptacao de ancora/Elementor */
+document.addEventListener("DOMContentLoaded",function(){
+ document.querySelectorAll('a[href="'+ "https://dex.lightdefi.org" +'"]').forEach(function(a){
+  a.removeAttribute("target");a.classList.remove("elementor-item-anchor");
+  a.addEventListener("click",function(e){e.stopPropagation();},true);
+ });
+});
+</script>
 </body>
 </html>

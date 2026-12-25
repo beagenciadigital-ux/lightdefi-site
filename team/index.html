@@ -973,5 +973,14 @@ document.addEventListener("DOMContentLoaded",function(){
 });
 </script>
 
+<a data-ld-buy-bubble href="https://dex.lightdefi.org" class="btn btn-primary btn-lg shadow-lg" style="position:fixed;right:12px;bottom:76px;z-index:50">Buy LIGHT</a>
+<script id="ld-buy-guard">/* Buy LIGHT: link direto p/ DEX, mesma aba, sem interceptacao de ancora/Elementor */
+document.addEventListener("DOMContentLoaded",function(){
+ document.querySelectorAll('a[href="'+ "https://dex.lightdefi.org" +'"]').forEach(function(a){
+  a.removeAttribute("target");a.classList.remove("elementor-item-anchor");
+  a.addEventListener("click",function(e){e.stopPropagation();},true);
+ });
+});
+</script>
 </body>
 </html>
